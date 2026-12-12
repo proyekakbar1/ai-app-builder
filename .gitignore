@@ -25,3 +25,9 @@ backups/
 *.log
 *.tmp
 .DS_Store
+
+.gradle/
+**/build/
+local.properties
+*.jks
+*.keystore
