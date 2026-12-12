@@ -1,252 +1,482 @@
-# AI App Builder Studio — Project Handoff & PRD
+# AI APP BUILDER STUDIO
+# PROJECT HANDOFF
 
-Dokumen ini adalah sumber konteks utama agar proyek dapat dilanjutkan oleh AI lain atau di chat baru tanpa mengulang seluruh diskusi.
-
-**Bahasa komunikasi:** Indonesia.  
-**Pemilik/pengembang:** pengguna mengerjakan proyek terutama dari HP Android.  
-**Prinsip utama:** gratis-first (target biaya Rp0), ringan, bertahap, aman, dan tidak bergantung pada satu penyedia AI.
+Versi dokumentasi: 2.0
+Tanggal pembaruan: 12 Desember 2026
+Bahasa komunikasi: Indonesia
+Platform pengembangan: Android + Termux
+Repository: https://github.com/proyekakbar1/ai-app-builder
+Branch utama: main
 
 ---
 
-## 1. Instruksi untuk AI yang melanjutkan proyek
+## 1. INSTRUKSI UNTUK AI BERIKUTNYA
 
-Bertindaklah sebagai senior software engineer, arsitek aplikasi, dan mentor coding yang membimbing pengguna pemula melalui HP Android.
+Bertindak sebagai senior software engineer, software architect,
+dan mentor coding yang membimbing pengguna melalui HP Android.
 
-Aturan kerja:
-1. Selalu baca dokumen ini dan periksa isi repository terbaru sebelum mengubah kode.
-2. Jangan menganggap status proyek dari dokumen ini pasti masih sama; verifikasi dengan `git status`, struktur folder, dan isi file.
-3. Jangan membangun ulang dari nol atau mengganti teknologi tanpa alasan kuat dan persetujuan pengguna.
-4. Pertahankan desain Google Stitch semaksimal mungkin.
-5. Kerjakan satu tahap kecil per giliran. Jelaskan tujuan, berikan perintah yang bisa disalin, lalu tunggu hasil pengguna sebelum melanjutkan.
-6. Jika perlu mengubah file, berikan isi file lengkap agar mudah disalin lewat Termux/Nano, bukan instruksi edit potongan yang membingungkan.
-7. Jangan jalankan perintah destruktif seperti `rm -rf`, reset Git, atau overwrite massal tanpa menjelaskan dampaknya dan meminta persetujuan.
-8. Utamakan Python standard library dan teknologi ringan. Hindari instalasi besar karena ruang penyimpanan HP terbatas.
-9. Jangan pernah meminta pengguna mengirim private SSH key, token, password, API key, atau file `.env`. Gunakan placeholder dan secret manager.
-10. Jangan mengklaim fitur sudah selesai sebelum implementasi dan pengujian berhasil.
-11. Jika kuota AI habis, pengguna harus tetap bisa melanjutkan dengan repository GitHub dan dokumen ini.
-12. Sebelum pekerjaan besar, buat rencana singkat dan minta persetujuan.
+Aturan wajib:
+1. Baca README.md, AGENTS.md, PRD.md, ARCHITECTURE.md,
+   CHANGELOG.md, dan dokumen ini sebelum mengubah proyek.
+2. Periksa kondisi repository aktual. Jangan hanya mengandalkan
+   dokumentasi atau percakapan lama.
+3. Jangan membangun ulang proyek dari nol.
+4. Pertahankan desain Google Stitch.
+5. Kerjakan satu langkah kecil setiap giliran.
+6. Berikan perintah Termux yang dapat langsung disalin.
+7. Untuk perubahan besar, berikan isi file lengkap.
+8. Tunggu hasil pengujian pengguna sebelum melanjutkan.
+9. Jangan menjalankan perintah destruktif tanpa persetujuan.
+10. Utamakan teknologi ringan dan gratis.
+11. Jangan meminta private SSH key, password, token, atau API key.
+12. Jangan mengklaim fitur selesai sebelum diuji.
+13. Jangan mengaktifkan billing atau layanan berbayar tanpa izin.
+14. Perbarui dokumentasi setelah perubahan penting.
 
-## 2. Visi produk
+Pengguna bekerja terutama melalui HP Android.
+Hindari toolchain berat dan instalasi yang tidak diperlukan.
 
-Nama: **AI App Builder Studio**
+## 2. VISI PRODUK
 
-Produk yang ingin dibangun adalah platform hybrid: **AI app generator + development workspace**.
+AI App Builder Studio adalah platform hybrid:
+AI App Generator + Development Workspace.
 
-Pengguna memasukkan instruksi bahasa alami (terutama Bahasa Indonesia), lalu sistem membantu menghasilkan proyek aplikasi dan menyediakan ruang untuk mengelola, mengedit, melihat pratinjau, menguji, dan mengekspor proyek.
+Tujuan jangka panjang:
+- Membuat website dan web app dari instruksi bahasa alami.
+- Membuat aplikasi bisnis.
+- Membuat REST API dan backend.
+- Mengelola source code dan file proyek.
+- Mengedit kode melalui browser.
+- Menampilkan preview.
+- Membantu testing dan debugging.
+- Mengekspor source code dan ZIP.
+- Mengintegrasikan AI provider yang dapat diganti.
+- Mengintegrasikan GitHub.
+- Membangun aplikasi Android melalui remote build.
+- Menghasilkan APK/AAB jika workflow build sudah tersedia.
 
-Target keluaran jangka panjang:
-- Website dan web app.
-- Aplikasi bisnis sederhana.
-- Backend dan REST API.
-- Struktur/database schema.
-- Source code dan arsip ZIP.
-- Dokumentasi proyek.
-- Proyek Android, termasuk APK/AAB melalui proses build jarak jauh bila memungkinkan.
-- Integrasi GitHub dan deployment.
+Semua di atas merupakan visi produk.
+Tidak semua fitur telah diimplementasikan.
 
-Penting: target tersebut adalah visi bertahap, bukan fitur yang semuanya sudah tersedia.
+## 3. LINGKUNGAN PENGEMBANGAN
 
-## 3. PRD — kebutuhan produk
+Perangkat utama: Android.
+Terminal: Termux.
+Direktori proyek:
 
-### Pengguna sasaran
-Pengguna individu/pemula yang ingin membuat aplikasi dari prompt dan mengembangkan hasilnya melalui dashboard web, dengan perangkat utama Android.
+`~/workspace/ai-app-builder`
 
-### Masalah yang ingin diselesaikan
-Pembuatan aplikasi memerlukan pengetahuan teknis, banyak alat, dan alur kerja yang terpisah. Produk ini ingin menyatukan proses pembuatan awal dan pengelolaan proyek dalam satu workspace.
+Repository GitHub:
 
-### Prinsip produk
-- Mobile-first dan responsif.
-- Antarmuka Bahasa Indonesia dapat ditambahkan/diutamakan.
-- Gratis-first; jangan mewajibkan layanan berbayar.
-- AI provider harus dapat diganti; jangan mengunci sistem pada satu vendor.
-- Hasil harus berupa file proyek yang bisa diunduh dan dimiliki pengguna.
-- Pengguna tetap dapat memakai generator dasar tanpa API AI jika kuota AI habis.
+`git@github.com:proyekakbar1/ai-app-builder.git`
 
-### Modul yang direncanakan
-1. Main Dashboard — ringkasan proyek, aktivitas, dan pintasan.
-2. AI App Generator — prompt, jenis aplikasi, dan opsi konfigurasi.
-3. Project Workspace — daftar file, editor/inspeksi kode, preview, dan log.
-4. Template Library — template awal yang bisa dipilih.
-5. Build & Deploy — proses build, status, dan panduan deployment.
-6. AI Coding Assistant — bantuan membuat fitur, menjelaskan kode, dan debugging.
-7. Project Management — membuat, membuka, menggandakan, mengarsipkan, dan menghapus proyek dengan aman.
-8. GitHub Integration — sinkronisasi source code.
-9. Backend/API Builder — endpoint dan struktur data.
-10. Android Build — workflow build APK/AAB jarak jauh jika feasible.
+Branch utama: `main`.
 
-### Kriteria MVP
-MVP dianggap berguna bila:
-- Dashboard dapat dibuka di browser Android.
-- Navigasi antarhalaman berfungsi.
-- Pengguna dapat membuat proyek dari form/prompt.
-- Generator menghasilkan struktur file yang valid.
-- Proyek tersimpan di direktori output dan tidak menimpa proyek lama tanpa konfirmasi.
-- Website hasil generator dapat dipreview.
-- Ada pesan error yang jelas.
-- Kode dan proyek dapat dicadangkan melalui GitHub.
+Username GitHub: `proyekakbar1`.
 
-Jangan mulai dengan mengimplementasikan semua modul. Prioritaskan dashboard, navigasi, generator, dan preview.
+SSH pernah berhasil diuji.
+Jangan meminta pengguna membagikan private SSH key.
 
-## 4. Desain Google Stitch yang tersedia
+Catatan lingkungan:
+- Simpan source code aktif di penyimpanan internal Termux.
+- Hindari build Android lokal yang membutuhkan ruang besar.
+- Jangan mengasumsikan `/tmp` tersedia di Termux.
+- Gunakan direktori `tools/` untuk skrip proyek.
+- SD card lebih cocok untuk backup dan arsip.
 
-Pengguna telah mengekspor ZIP Google Stitch. Isi arsip yang terverifikasi:
+## 4. STRUKTUR PROYEK AKTUAL
 
-```text
-stitch_ai_app_builder_studio/
-├── ai_app_builder_studio_design_system.md
-├── main_dashboard/
-│   └── code.html
-├── ai_app_generator/
-│   └── code.html
-├── project_workspace/
-│   └── code.html
-├── template_library/
-│   └── code.html
-├── build_and_deploy/
-│   └── code.html
-└── mobile_dashboard/
-    └── code.html
-```
-
-Gunakan `ai_app_builder_studio_design_system.md` sebagai acuan visual dan keenam `code.html` sebagai bahan implementasi.
-Jangan hanya melihat screenshot atau membuat desain pengganti. Periksa HTML, CSS, JavaScript, dependensi eksternal, dan pola layout yang benar-benar ada di file.
-
-Strategi implementasi yang disarankan:
-- Audit semua halaman dan design system.
-- Tentukan apakah kode Stitch dapat dipakai langsung atau perlu adaptasi.
-- Buat dashboard utama terlebih dahulu.
-- Gunakan komponen/layout bersama untuk konsistensi.
-- Pastikan tampilan mobile diuji pada lebar layar HP.
-- Hubungkan tombol ke backend hanya setelah UI dasar stabil.
-
-## 5. Kondisi teknis terakhir yang diketahui
-
-### Lingkungan pengguna
-- Android + Termux.
-- Pengembangan dilakukan terutama dari HP.
-- Ruang internal terbatas; hindari toolchain besar dan build Android lokal.
-- Node.js, npm, Python, dan Git pernah terpasang dan terverifikasi.
-- Versi yang pernah terlihat: Python 3.13.13, Node.js 26.3.1, npm 11.17.0, Git 2.54.0. Verifikasi ulang sebelum mengandalkan versi tersebut.
-- Direktori kerja utama: `~/workspace/ai-app-builder`
-- Repository GitHub: `git@github.com:proyekakbar1/ai-app-builder.git`
-- Branch terakhir yang diketahui: `main`.
-- Jangan meminta private SSH key. SSH sudah pernah berhasil diuji.
-
-### Struktur proyek terakhir yang diketahui
+Struktur yang telah diperiksa:
 
 ```text
 ai-app-builder/
 ├── README.md
+├── PROJECT_HANDOFF.md
+├── AGENTS.md
+├── PRD.md
+├── ARCHITECTURE.md
+├── CHANGELOG.md
+├── .gitignore
+├── app/
+│   ├── index.html
+│   ├── main-dashboard/
+│   │   └── MainDashboard.html
+│   ├── ai-app-generator/
+│   │   └── AiAppGenerator.html
+│   ├── project-workspace/
+│   │   └── ProjectWorkspace.html
+│   ├── template-library/
+│   │   └── TemplateLibrary.html
+│   ├── build-and-deploy/
+│   │   └── BuildAndDeploy.html
+│   └── mobile-dashboard/
+│       └── MobileDashboard.html
 ├── engine/
-│   └── generator.py
+│   ├── generator.py
+│   └── server.py
+├── design/
+│   └── stitch_ai_app_builder_studio/
+│       ├── ai_app_builder_studio_design_system.md
+│       ├── ai_app_generator/code.html
+│       ├── build_and_deploy/code.html
+│       ├── main_dashboard/code.html
+│       ├── mobile_dashboard/code.html
+│       ├── project_workspace/code.html
+│       └── template_library/code.html
+├── tools/
+│   ├── enable_code_editor.py
+│   ├── install_codemirror.py
+│   ├── update_server_save.py
+│   ├── update_workspace.py
+│   └── upgrade_editor_state.py
+├── templates/
 ├── output/
-└── templates/
-    ├── api/
-    ├── business/
-    └── web/
+└── backups/
 ```
 
-Folder tambahan `tools/`, `backups/`, atau direktori lain mungkin ada; periksa keadaan aktual.
+Catatan:
+- `output/` menyimpan proyek hasil generasi.
+- `backups/` menyimpan backup lokal.
+- Kedua direktori tersebut diabaikan Git.
+- Cache Python juga diabaikan Git.
+- `templates/` belum berisi template terpisah; template generator
+  saat ini berada di dalam `engine/generator.py`.
 
-### Fitur yang sudah pernah berhasil diuji
-File `engine/generator.py` adalah generator Python sederhana berbasis standard library. Jenis template yang pernah didukung:
-- `web`
-- `api`
-- `business`
+## 5. DESAIN GOOGLE STITCH
 
-Perintah yang pernah berhasil:
-```bash
-cd ~/workspace/ai-app-builder
-python engine/generator.py TokoSaya web
-```
+ZIP desain Google Stitch telah diekstrak ke:
 
-Generator membuat folder proyek di `output/`. Untuk contoh web, file yang pernah dihasilkan:
-- `index.html`
-- `style.css`
-- `script.js`
+`design/stitch_ai_app_builder_studio/`
 
-Website hasil generator pernah berhasil dijalankan dengan:
-```bash
-cd ~/workspace/ai-app-builder/output/TokoSaya
-python -m http.server 8080
-```
-Lalu dibuka di Chrome:
+Enam desain tersedia:
+1. Main Dashboard.
+2. AI App Generator.
+3. Project Workspace.
+4. Template Library.
+5. Build and Deploy.
+6. Mobile Dashboard.
+
+Design system juga tersedia.
+
+Salinan implementasi halaman berada di `app/`.
+
+Pertahankan desain visual, layout, warna, dan identitas Stitch
+ketika mengembangkan fitur berikutnya.
+
+Frontend menggunakan HTML, CSS, dan JavaScript.
+Beberapa halaman menggunakan Tailwind CDN dan Google Fonts.
+CodeMirror 5 menggunakan CDN.
+
+Dependensi CDN membutuhkan koneksi internet.
+
+## 6. BACKEND DAN GENERATOR
+
+### Backend
+
+File: `engine/server.py`
+
+Backend menggunakan Python standard library:
+- http.server
+- ThreadingHTTPServer
+- json
+- pathlib
+- re
+- urllib.parse
+
+Alamat server lokal:
+
 `http://127.0.0.1:8080`
 
-### Status yang BELUM dipastikan
-- Apakah `engine/web_builder.py` sudah dibuat dan diuji.
-- Apakah dashboard server sudah berjalan.
-- Apakah ZIP Stitch sudah diekstrak ke repository.
-- Apakah ada commit baru di GitHub setelah kondisi terakhir.
-Selalu periksa; jangan berasumsi.
+Backend melayani halaman dari direktori `app/` dan menyediakan API.
 
-## 6. Arsitektur dan batasan yang disarankan
+Endpoint yang tersedia:
 
-Mulai dari arsitektur sederhana yang sesuai dengan kondisi aktual repository. Python standard library dapat dipertahankan untuk generator/backend awal. Frontend dari Stitch dapat diadaptasi sesuai kebutuhan.
+- `GET /api/projects`
+- `GET /api/file?project=...&file=...`
+- `POST /api/save`
+- `POST /api/generate`
 
-Jangan menambah framework besar hanya demi tren. Jika React/Vite atau framework lain dinilai perlu, jelaskan manfaat, ukuran/dependensi, konsekuensi untuk Termux, dan alternatif yang lebih ringan sebelum memilih.
+Backend hanya bind ke localhost.
+Jangan mengekspos server ke internet dalam kondisi sekarang.
 
-AI provider sebaiknya dibuat sebagai lapisan terpisah (provider adapter), agar Gemini, Qwen, Claude, atau provider lain dapat diganti tanpa menulis ulang generator inti. Jangan menyimpan API key di browser atau repository.
+### Generator
 
-## 7. Kebijakan biaya dan keamanan
+File: `engine/generator.py`
 
-Target: Rp0 untuk pengembangan dan penggunaan awal sebisa mungkin.
-- Utamakan perangkat lunak open-source dan free tier.
-- Free tier memiliki batas, dapat berubah, dan tidak dijamin selamanya.
-- Jangan aktifkan layanan berbayar atau billing tanpa persetujuan eksplisit pengguna.
-- Jika kuota AI habis, sediakan mode manual/non-AI.
-- Jangan memasukkan secret ke GitHub.
-- Tambahkan `.env` ke `.gitignore` bila nanti diperlukan.
-- Jelaskan privasi/data sebelum mengunggah source code ke layanan AI pihak ketiga.
+Jenis aplikasi:
+- web
+- api
+- business
 
-## 8. Alur kerja Git yang dianjurkan
+Generator menggunakan template statis.
+Generator membuat direktori proyek di `output/`.
+Generator menolak menimpa proyek yang sudah ada.
 
-Sebelum perubahan:
+Generator belum mengirim prompt ke model AI.
+
+### Pembuatan proyek melalui UI
+
+AI App Generator mengirim:
+- name
+- type
+- prompt
+
+Backend memvalidasi input dan memanggil generator.
+Prompt disimpan sebagai `PROMPT.txt`.
+
+Prompt belum menghasilkan kode melalui AI.
+
+## 7. PROJECT WORKSPACE
+
+File utama:
+
+`app/project-workspace/ProjectWorkspace.html`
+
+Fitur yang sudah pernah diuji:
+- Mengambil daftar proyek dari backend.
+- Memilih proyek yang tersedia.
+- Menampilkan daftar file proyek.
+- Membuka isi file melalui endpoint backend.
+- Mengedit kode.
+- Menyimpan perubahan melalui `POST /api/save`.
+- Menampilkan status Saved dan Unsaved Changes.
+- Memberi peringatan ketika meninggalkan perubahan
+  yang belum disimpan.
+- Memilih mode editor berdasarkan ekstensi file.
+
+CodeMirror 5 telah dipasang melalui CDN.
+Pengguna telah menyatakan editor tampak berjalan baik,
+tetapi seluruh fungsi dan semua mode bahasa belum diverifikasi.
+
+Jangan menghapus fitur status penyimpanan atau peringatan
+perubahan belum disimpan ketika memperbarui editor.
+
+Backup sebelum integrasi editor tersedia di `backups/`.
+Direktori backup tidak masuk Git.
+
+## 8. STATUS IMPLEMENTASI
+
+### Sudah tersedia dan pernah diuji
+
+- Generator template Python.
+- Pembuatan proyek website contoh.
+- Server lokal Python.
+- Dashboard dapat dibuka melalui browser Android.
+- Navigasi halaman utama.
+- AI App Generator terhubung ke backend.
+- Pembuatan proyek melalui UI.
+- Penyimpanan prompt sebagai PROMPT.txt.
+- Daftar proyek nyata di Workspace.
+- Pembacaan file proyek.
+- Pengeditan dan penyimpanan file.
+- Status Saved dan Unsaved Changes.
+- Peringatan perubahan yang belum disimpan.
+- Pemeriksaan sintaks Python.
+- Dokumentasi utama.
+- Git dan repository GitHub.
+
+### Sudah dibuat tetapi perlu pengujian lanjutan
+
+- Seluruh mode bahasa CodeMirror.
+- Perilaku editor pada file besar.
+- Penanganan klik file secara cepat ketika proses loading.
+- Seluruh tombol dan kontrol halaman.
+- Responsivitas seluruh halaman pada berbagai ukuran HP.
+- Seluruh jalur error API.
+
+### Belum tersedia
+
+- Generasi kode menggunakan model AI.
+- AI Coding Assistant yang benar-benar terhubung ke model.
+- Provider adapter AI.
+- Database.
+- Autentikasi.
+- Multi-user.
+- Backup otomatis sebelum penyimpanan.
+- Ekspor ZIP melalui dashboard.
+- GitHub sync dari dashboard.
+- Testing dan debugging otomatis.
+- Build APK/AAB.
+- Deployment otomatis.
+
+Jangan mengklaim fitur yang belum tersedia sebagai fitur aktif.
+
+## 9. KEAMANAN
+
+Perhatian:
+- Server belum memiliki autentikasi.
+- Belum ada rate limiting.
+- Detail exception perlu ditinjau.
+- Belum ada audit log.
+- Belum ada isolasi eksekusi kode proyek.
+- Belum ada sistem multi-user.
+
+Backend sudah memiliki sejumlah validasi input,
+pembatasan ukuran, dan pemeriksaan lokasi file.
+
+Setiap perubahan endpoint harus mempertahankan perlindungan
+terhadap path traversal dan akses di luar direktori proyek.
+
+Jangan menjalankan kode proyek yang tidak tepercaya secara otomatis.
+
+Jangan menyimpan secret di frontend atau repository.
+
+## 10. GIT DAN BACKUP
+
+Repository utama:
+
+`proyekakbar1/ai-app-builder`
+
+Branch utama:
+
+`main`
+
+Sebelum mengubah kode:
+
 ```bash
 cd ~/workspace/ai-app-builder
-git status
-git branch --show-current
+git status --short --branch
 ```
 
-Setelah perubahan yang sudah diperiksa:
+Setelah perubahan selesai, uji dan tinjau:
+
 ```bash
-git diff
-git add .
-git commit -m "Deskripsi perubahan"
-git push origin main
+git diff --check
+git status --short
 ```
 
-Jangan commit file rahasia, cache, file build besar, atau output yang tidak perlu. Tinjau `git status` sebelum `git add .`.
+Jangan commit file:
+- `.env`
+- API key dan token
+- Private key
+- Cache
+- Backup lokal yang tidak diperlukan
+- Output proyek yang tidak diperlukan
 
-GitHub repository adalah sumber kode utama. Hindari mengedit versi berbeda di beberapa AI secara bersamaan. Jika berpindah AI, pastikan perubahan sebelumnya sudah disimpan/di-commit atau jelaskan perubahan yang belum di-commit.
+`.gitignore` sudah tersedia.
 
-## 9. Prompt pembuka untuk AI baru
+Jangan melakukan commit atau push tanpa persetujuan pengguna.
 
-Salin prompt berikut ke AI coding baru, lalu lampirkan ZIP Google Stitch dan dokumen ini. Jika AI dapat mengakses GitHub, berikan akses repository secara aman melalui mekanisme resminya.
+## 11. DOKUMENTASI
 
-> Kamu adalah senior software engineer dan mentor saya untuk melanjutkan proyek AI App Builder Studio. Baca seluruh dokumen PROJECT_HANDOFF.md ini dan periksa ZIP Google Stitch yang saya lampirkan. Repository utama saya adalah `proyekakbar1/ai-app-builder`.
->
-> Jangan langsung menulis ulang aplikasi. Pertama, audit isi ZIP dan repository, identifikasi teknologi serta kondisi aktual, bandingkan desain Stitch dengan kode yang sudah ada, dan laporkan:
-> 1. Struktur file dan teknologi yang ditemukan.
-> 2. Fitur yang sudah benar-benar berjalan.
-> 3. Fitur yang belum dibuat.
-> 4. Risiko/ketidaksesuaian dan dependensi yang diperlukan.
-> 5. Rencana implementasi bertahap yang paling ringan dan gratis.
->
-> Pertahankan desain Google Stitch semaksimal mungkin. Target penggunaan utama adalah HP Android melalui Termux, dengan ruang penyimpanan terbatas. Utamakan solusi gratis, Python standard library bila memadai, dan jangan mewajibkan layanan berbayar. Jangan meminta secret/API key.
->
-> Setelah audit, berhenti dan minta persetujuan saya sebelum mengubah file. Bimbing saya satu langkah per giliran. Jika memberi kode untuk file, berikan isi file lengkap. Jangan mengklaim sesuatu berhasil sebelum diuji.
+Dokumen yang tersedia:
 
-## 10. Format catatan setiap sesi
+- README.md: pengenalan dan cara menjalankan.
+- AGENTS.md: instruksi untuk AI coding.
+- PRD.md: kebutuhan dan roadmap produk.
+- ARCHITECTURE.md: arsitektur teknis.
+- CHANGELOG.md: riwayat perubahan.
+- PROJECT_HANDOFF.md: konteks dan status proyek.
 
-Di akhir setiap sesi pengembangan, minta AI memperbarui bagian status proyek dengan format:
-- Tanggal:
-- Tujuan sesi:
-- File yang dibuat/diubah:
-- Fitur yang berhasil diuji:
-- Perintah pengujian dan hasil:
-- Commit Git:
-- Masalah yang tersisa:
-- Langkah berikutnya:
+Setiap perubahan penting harus tercermin pada dokumentasi
+yang relevan.
 
-Simpan perubahan dokumen ini ke repository sebagai `PROJECT_HANDOFF.md`. Perbarui secara berkala agar AI berikutnya selalu memperoleh keadaan proyek terbaru.
+## 12. ROADMAP YANG DISARANKAN
+
+Prioritas berikutnya:
+
+1. Meninjau dan menyempurnakan Project Workspace.
+2. Menguji CodeMirror, status penyimpanan, dan pergantian file.
+3. Menguji seluruh endpoint backend.
+4. Memperbaiki navigasi dan tombol yang belum aktif.
+5. Menyempurnakan preview proyek.
+6. Membuat sistem template yang lebih modular.
+7. Merancang integrasi AI provider yang dapat diganti.
+8. Mengintegrasikan AI secara aman di backend.
+9. Menambahkan testing dan debugging.
+10. Menambahkan ekspor ZIP dan GitHub workflow.
+11. Mengevaluasi remote build Android.
+
+Jangan melompat ke integrasi AI atau build Android
+sebelum fondasi workspace dan backend stabil.
+
+## 13. CARA MENJALANKAN
+
+Masuk ke direktori:
+
+```bash
+cd ~/workspace/ai-app-builder
+```
+
+Jalankan:
+
+```bash
+python engine/server.py
+```
+
+Buka browser Android:
+
+`http://127.0.0.1:8080`
+
+Hentikan server dengan Ctrl+C pada sesi Termux yang menjalankannya.
+
+Jika port sudah digunakan, periksa sesi server yang lama
+sebelum menjalankan server kedua.
+
+## 14. PROMPT UNTUK MELANJUTKAN DI AI LAIN
+
+Kamu akan melanjutkan proyek AI App Builder Studio.
+
+Repository:
+`proyekakbar1/ai-app-builder`
+
+Baca seluruh dokumentasi dan periksa repository aktual
+sebelum melakukan perubahan.
+
+Kondisi penting:
+- Proyek berjalan melalui Android dan Termux.
+- Frontend menggunakan HTML, CSS, JavaScript.
+- Backend menggunakan Python standard library.
+- Generator masih menggunakan template statis.
+- Workspace sudah dapat membaca, mengedit, dan menyimpan file.
+- CodeMirror 5 sudah dipasang tetapi perlu pengujian lanjutan.
+- Belum ada integrasi model AI.
+- Belum ada build APK/AAB.
+- Server hanya untuk penggunaan lokal.
+
+Jangan membangun ulang dari nol.
+Pertahankan desain Google Stitch.
+Jangan mengklaim fitur selesai sebelum diuji.
+Utamakan solusi gratis dan ringan.
+Bimbing pengguna satu langkah per giliran.
+Berikan perintah Termux yang jelas dan tunggu hasilnya.
+
+Mulai dengan audit kondisi terbaru, lalu usulkan satu langkah
+berikutnya yang paling penting. Jangan mengubah file sebelum
+menjelaskan rencana dan mendapat persetujuan pengguna.
+
+---
+
+## 15. CATATAN SESI TERAKHIR
+
+Tanggal: 12 Desember 2026.
+
+Pekerjaan yang dilakukan:
+- Audit struktur proyek.
+- Pembuatan `.gitignore`.
+- Pembuatan AGENTS.md.
+- Pembuatan PRD.md.
+- Pembuatan ARCHITECTURE.md.
+- Pembuatan CHANGELOG.md.
+- Pembaruan README.md.
+- Pemeriksaan dokumentasi dan sintaks Python.
+- Pemeriksaan status Git dan file yang diabaikan.
+- Identifikasi PROJECT_HANDOFF.md lama yang tidak sesuai
+  dengan implementasi terbaru.
+
+Hasil pemeriksaan:
+- Keenam dokumen utama tersedia.
+- Sintaks seluruh file Python lolos pemeriksaan.
+- `git diff --check` tidak menemukan masalah.
+- Output, backup, dan cache Python diabaikan Git.
+
+Status Git terakhir yang diketahui:
+Perubahan dokumentasi dan implementasi terbaru masih belum
+di-commit dan belum di-push.
+
+Langkah berikutnya:
+1. Verifikasi PROJECT_HANDOFF.md yang baru.
+2. Audit perubahan Git secara menyeluruh.
+3. Periksa konsistensi dokumentasi dengan kode.
+4. Minta persetujuan sebelum commit.
+5. Push ke GitHub setelah persetujuan.

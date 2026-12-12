@@ -1,0 +1,341 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build and Deploy — AI App Builder Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'secondary': '#D2BBFF',
+        'on-secondary': '#3F008E',
+        'secondary-container': '#6001D1',
+        'on-secondary-container': '#C9AEFF',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#BC4800',
+        'on-tertiary-container': '#FFEDE6',
+        'error': '#FFB3AD',
+        'on-error': '#68000A',
+        'error-container': '#930013',
+        'on-error-container': '#FFDAD7',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#0D1322',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#DDE2F8',
+        'surface-variant': '#434655',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#434655',
+        'inverse-surface': '#DDE2F8',
+        'inverse-on-surface': '#2A3040',
+        'inverse-primary': '#0053DB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#4EDEA3',
+        'on-success': '#003824',
+        'success-container': '#005236',
+        'on-success-container': '#6FFBBE',
+        'warning': '#FFB95F',
+        'on-warning': '#472A00',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Collapsible Left Sidebar -->
+    <aside id="sidebar" class="w-60 shrink-0 min-h-[1024px] bg-surface-container-low border-r border-outline-variant flex flex-col justify-between transition-colors duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs py-gutter-xs">
+          <a href="../main-dashboard/MainDashboard.html" class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">deployed_code</span>
+            </div>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface leading-tight">AI App Builder</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-primary leading-tight">Studio</span>
+            </div>
+          </a>
+          <button id="sidebar-toggle" type="button" aria-label="Collapse sidebar" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../main-dashboard/MainDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../ai-app-generator/AiAppGenerator.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">auto_awesome</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">AI Generator</span>
+          </a>
+          <a href="../project-workspace/ProjectWorkspace.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">code_blocks</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">Workspace</span>
+          </a>
+          <a href="../template-library/TemplateLibrary.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">grid_view</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">Templates</span>
+          </a>
+          <a href="BuildAndDeploy.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">rocket_launch</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">Build &amp; Deploy</span>
+          </a>
+        </nav>
+
+        <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-xs">
+          <a href="../mobile-dashboard/MobileDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">smartphone</span>
+            <span class="sidebar-label" data-design-text-token="label-md">Mobile View</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsNPpeFFzFhzY43vln36ynP1rCgIYZyaSpZRn3VseRwoqw6l5rFqKrKjdJzp1IF47b14GFptQ0sMlwX36HjMtquxzqYHAeRlE-GgXEyH3ZLMoLxMkd2-cayicI08PjYVW1S3T9WpRL-wLz2ElKqvVNCRFqseMuD1PQ5G3iN33-NjZcdHQlstXfSc9UoSdyBuuLj5OLjTzrMLrbhY29XOSuo5ymb44Q-0rwCWC04uYXqJ1uVB6Y" alt="Alex Rivera" class="w-9 h-9 rounded-full object-cover border border-outline-variant shrink-0">
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Alex Rivera</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Pro Workspace</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Build &amp; Deploy</h1>
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Release pipeline for <span class="font-mono text-on-surface">veloce-inventory-pos</span></p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button id="trigger-build-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-inverse-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-lg">Trigger New Build</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- 3 Status Cards: GitHub Repo, Web Deployment, Android APK -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <!-- GitHub Repository Connection -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">commit</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">GitHub Repository</h2>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Connected</span>
+              </header>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">alexrivera/veloce-inventory-pos</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Branch: <span class="font-mono text-on-surface">main</span> · Auto-build on push enabled</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">Synced 4m ago</span>
+              <button type="button" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-bright">Sync Now</button>
+            </footer>
+          </article>
+
+          <!-- Web Deployment Status -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-success text-[20px]" aria-hidden="true">public</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Web Deployment</h2>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Live</span>
+              </header>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">veloce-pos.studio.app</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">TLS active · Edge US-West · Build <span class="tabular-nums">38s</span></p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">v1.4.2</span>
+              <a href="../project-workspace/ProjectWorkspace.html" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-bright">Inspect</a>
+            </footer>
+          </article>
+
+          <!-- Android APK Build Status -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-surface-container border border-primary p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-secondary text-[20px]" aria-hidden="true">android</span>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Android APK Build</h2>
+                </div>
+                <span id="apk-status-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Ready</span>
+              </header>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">veloce-pos-v1.4.2-release.apk</p>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Signed release · <span class="tabular-nums">18.4 MB</span> · minSdk 26</p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">SHA-256 verified</span>
+              <button id="download-apk-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md hover:bg-inverse-primary">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-md">Download APK</span>
+              </button>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Build Logs Viewer -->
+        <section class="rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col">
+          <div class="px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">terminal</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Build Logs</h2>
+            </div>
+            <div class="flex items-center gap-gutter-xs" role="group" aria-label="Build log state">
+              <button type="button" data-log-state="success" class="log-state-btn px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md">Success (#142)</button>
+              <button type="button" data-log-state="building" class="log-state-btn px-gutter-sm py-gutter-xs rounded bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md">Building (#143)</button>
+              <button type="button" data-log-state="error" class="log-state-btn px-gutter-sm py-gutter-xs rounded bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md">Failed (#140)</button>
+            </div>
+          </div>
+
+          <div id="log-success" class="p-gutter-lg bg-surface-container-lowest font-mono text-mono-sm text-on-surface-variant leading-relaxed overflow-x-auto">
+<pre class="whitespace-pre">[00:51:02] Cloning alexrivera/veloce-inventory-pos (main @ 8f3a19c)...
+[00:51:05] Installing dependencies &amp; restoring Gradle cache...
+[00:51:12] &gt; Task :app:compileReleaseKotlin
+[00:51:24] &gt; Task :app:lintVitalRelease — 0 errors, 0 warnings
+[00:51:31] &gt; Task :app:packageRelease
+[00:51:35] Signing APK with studio-release-key.jks...
+[00:51:36] <span class="text-success">BUILD SUCCESSFUL in 34s — veloce-pos-v1.4.2-release.apk (18.4 MB) ready for download.</span></pre>
+          </div>
+
+          <div id="log-building" hidden class="p-gutter-lg bg-surface-container-lowest font-mono text-mono-sm text-on-surface-variant leading-relaxed overflow-x-auto">
+<pre class="whitespace-pre">[00:54:10] Triggered build #143 from AI App Generator...
+[00:54:12] &gt; Task :app:preBuild UP-TO-DATE
+[00:54:16] &gt; Task :app:compileReleaseKotlin
+[00:54:21] <span class="text-warning">Compiling PosScreen.kt and CartViewModel.kt... (68%)</span></pre>
+          </div>
+
+          <div id="log-error" hidden class="p-gutter-lg bg-surface-container-lowest font-mono text-mono-sm text-on-surface-variant leading-relaxed overflow-x-auto">
+<pre class="whitespace-pre">[00:42:01] Building web bundle &amp; Android release...
+[00:42:08] &gt; Task :app:compileReleaseKotlin
+[00:42:11] <span class="text-error">e: file:///app/src/main/SyncService.kt:42:18 Unresolved reference: WorkManagerConfig</span>
+[00:42:11] <span class="text-error">FAILURE: Build failed with an exception. Fix in Project Workspace or ask AI Assistant.</span></pre>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('sidebar-toggle');
+    const labels = document.querySelectorAll('.sidebar-label');
+    let collapsed = false;
+    toggleBtn.addEventListener('click', () => {
+      collapsed = !collapsed;
+      sidebar.classList.toggle('w-60', !collapsed);
+      sidebar.classList.toggle('w-20', collapsed);
+      labels.forEach(el => el.toggleAttribute('hidden', collapsed));
+    });
+
+    const logViews = {
+      success: document.getElementById('log-success'),
+      building: document.getElementById('log-building'),
+      error: document.getElementById('log-error')
+    };
+    const logBtns = document.querySelectorAll('.log-state-btn');
+    function setLogState(target) {
+      logBtns.forEach(b => {
+        const active = b.getAttribute('data-log-state') === target;
+        b.className = active
+          ? 'log-state-btn px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md'
+          : 'log-state-btn px-gutter-sm py-gutter-xs rounded bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md';
+      });
+      Object.keys(logViews).forEach(k => logViews[k].toggleAttribute('hidden', k !== target));
+    }
+    logBtns.forEach(btn => btn.addEventListener('click', () => setLogState(btn.getAttribute('data-log-state'))));
+    document.getElementById('trigger-build-btn').addEventListener('click', () => setLogState('building'));
+  </script>
+
+
+</body></html>

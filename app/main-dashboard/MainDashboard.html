@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Main Dashboard — AI App Builder Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'secondary': '#D2BBFF',
+        'on-secondary': '#3F008E',
+        'secondary-container': '#6001D1',
+        'on-secondary-container': '#C9AEFF',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#BC4800',
+        'on-tertiary-container': '#FFEDE6',
+        'error': '#FFB3AD',
+        'on-error': '#68000A',
+        'error-container': '#930013',
+        'on-error-container': '#FFDAD7',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#0D1322',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#DDE2F8',
+        'surface-variant': '#434655',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#434655',
+        'inverse-surface': '#DDE2F8',
+        'inverse-on-surface': '#2A3040',
+        'inverse-primary': '#0053DB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#4EDEA3',
+        'on-success': '#003824',
+        'success-container': '#005236',
+        'on-success-container': '#6FFBBE',
+        'warning': '#FFB95F',
+        'on-warning': '#472A00',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Collapsible Left Sidebar -->
+    <aside id="sidebar" class="w-60 shrink-0 min-h-[1024px] bg-surface-container-low border-r border-outline-variant flex flex-col justify-between transition-colors duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <!-- Brand Header -->
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs py-gutter-xs">
+          <a href="MainDashboard.html" class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">deployed_code</span>
+            </div>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface leading-tight">AI App Builder</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-primary leading-tight">Studio</span>
+            </div>
+          </a>
+          <button id="sidebar-toggle" type="button" aria-label="Collapse sidebar" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+
+        <!-- Primary Nav -->
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="MainDashboard.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../ai-app-generator/AiAppGenerator.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">auto_awesome</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">AI Generator</span>
+          </a>
+          <a href="../project-workspace/ProjectWorkspace.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">code_blocks</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">Workspace</span>
+          </a>
+          <a href="../template-library/TemplateLibrary.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">grid_view</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">Templates</span>
+          </a>
+          <a href="../build-and-deploy/BuildAndDeploy.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">rocket_launch</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">Build &amp; Deploy</span>
+          </a>
+        </nav>
+
+        <!-- Secondary Mobile Link -->
+        <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-xs">
+          <a href="../mobile-dashboard/MobileDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">smartphone</span>
+            <span class="sidebar-label" data-design-text-token="label-md">Mobile View</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- User Profile -->
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsNPpeFFzFhzY43vln36ynP1rCgIYZyaSpZRn3VseRwoqw6l5rFqKrKjdJzp1IF47b14GFptQ0sMlwX36HjMtquxzqYHAeRlE-GgXEyH3ZLMoLxMkd2-cayicI08PjYVW1S3T9WpRL-wLz2ElKqvVNCRFqseMuD1PQ5G3iN33-NjZcdHQlstXfSc9UoSdyBuuLj5OLjTzrMLrbhY29XOSuo5ymb44Q-0rwCWC04uYXqJ1uVB6Y" alt="Alex Rivera" class="w-9 h-9 rounded-full object-cover border border-outline-variant shrink-0">
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Alex Rivera</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Pro Workspace</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Studio Dashboard</h1>
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Manage generated web apps, REST APIs, and Android builds in one workspace.</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button id="open-new-project-modal" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change hover:bg-inverse-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Create New Project</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace Body -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+        <!-- Project Statistics -->
+        <section aria-label="Project statistics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Projects</h2>
+              <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">folder_open</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">14</p>
+              <span data-design-text-token="body-sm" class="text-body-sm text-success tabular-nums">+3 this week</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Active Deployments</h2>
+              <span class="material-symbols-outlined text-success text-[20px]" aria-hidden="true">cloud_done</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">11</p>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">99.9% uptime</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Android APK Builds</h2>
+              <span class="material-symbols-outlined text-secondary text-[20px]" aria-hidden="true">android</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">4</p>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">3 signed ready</span>
+            </div>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">AI Prompt Runs</h2>
+              <span class="material-symbols-outlined text-secondary text-[20px]" aria-hidden="true">auto_awesome</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">142</p>
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">78% quota left</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Main Grid: Recent Projects + Recent Activity -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+          <!-- Recent Projects (2 cols) -->
+          <section class="lg:col-span-2 flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Recent Projects</h2>
+              <div class="flex items-center gap-gutter-xs" role="group" aria-label="View state filter">
+                <button type="button" data-state-btn="populated" class="state-filter-btn px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md">All (4)</button>
+                <button type="button" data-state-btn="loading" class="state-filter-btn px-gutter-sm py-gutter-xs rounded bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md hover:bg-surface-container-high">Loading</button>
+                <button type="button" data-state-btn="empty" class="state-filter-btn px-gutter-sm py-gutter-xs rounded bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md hover:bg-surface-container-high">Empty</button>
+              </div>
+            </div>
+
+            <!-- Populated Project Cards -->
+            <div id="projects-populated" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+              <!-- Project 1 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Veloce Inventory POS</h3>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Android App · Kotlin + Compose</p>
+                  </div>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0">
+                    <span data-design-text-token="label-md">APK Ready</span>
+                  </span>
+                </header>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Offline-first barcode scanner, stock ledger, and receipt printer sync.</p>
+                <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">Updated 12m ago</span>
+                  <div class="flex items-center gap-gutter-sm">
+                    <a href="../build-and-deploy/BuildAndDeploy.html" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface font-label text-label-md hover:bg-surface-bright">Builds</a>
+                    <a href="../project-workspace/ProjectWorkspace.html" class="px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md hover:bg-inverse-primary">Open</a>
+                  </div>
+                </footer>
+              </article>
+
+              <!-- Project 2 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Northstar CRM</h3>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Web App · Next.js 15 + Postgres</p>
+                  </div>
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0">
+                    <span data-design-text-token="label-md">Deployed</span>
+                  </span>
+                </header>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Multi-stage deal pipeline, account activity log, and automated follow-ups.</p>
+                <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">Updated 2h ago</span>
+                  <div class="flex items-center gap-gutter-sm">
+                    <a href="../build-and-deploy/BuildAndDeploy.html" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface font-label text-label-md hover:bg-surface-bright">Builds</a>
+                    <a href="../project-workspace/ProjectWorkspace.html" class="px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md hover:bg-inverse-primary">Open</a>
+                  </div>
+                </footer>
+              </article>
+
+              <!-- Project 3 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">LedgerFlow REST API</h3>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">REST API · Node + Express + Prisma</p>
+                  </div>
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md shrink-0">
+                    <span data-design-text-token="label-md">Building</span>
+                  </span>
+                </header>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Invoice webhook ingestion, JWT auth middleware, and OpenAPI 3.1 spec.</p>
+                <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">Updated 4h ago</span>
+                  <div class="flex items-center gap-gutter-sm">
+                    <a href="../build-and-deploy/BuildAndDeploy.html" class="px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface font-label text-label-md hover:bg-surface-bright">Logs</a>
+                    <a href="../project-workspace/ProjectWorkspace.html" class="px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md hover:bg-inverse-primary">Open</a>
+                  </div>
+                </footer>
+              </article>
+
+              <!-- Project 4 -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Lumina Storefront</h3>
+                    <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Website · React + Vite + Stripe</p>
+                  </div>
+                  <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-md shrink-0">
+                    <span data-design-text-token="label-md">Build Failed</span>
+                  </span>
+                </header>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Headless product catalog, variant picker, and express checkout flow.</p>
+                <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">Updated 1d ago</span>
+                  <div class="flex items-center gap-gutter-sm">
+                    <a href="../build-and-deploy/BuildAndDeploy.html" class="px-gutter-sm py-gutter-xs rounded bg-error-container text-on-error-container font-label text-label-md">Fix Error</a>
+                    <a href="../project-workspace/ProjectWorkspace.html" class="px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md hover:bg-inverse-primary">Open</a>
+                  </div>
+                </footer>
+              </article>
+            </div>
+
+            <!-- Loading Skeleton State -->
+            <div id="projects-loading" hidden class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md animate-pulse">
+                <div class="h-5 w-2/3 rounded bg-surface-container-high"></div>
+                <div class="h-4 w-1/2 rounded bg-surface-container-high"></div>
+                <div class="h-10 w-full rounded bg-surface-container-high"></div>
+              </div>
+              <div class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md animate-pulse">
+                <div class="h-5 w-2/3 rounded bg-surface-container-high"></div>
+                <div class="h-4 w-1/2 rounded bg-surface-container-high"></div>
+                <div class="h-10 w-full rounded bg-surface-container-high"></div>
+              </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="projects-empty" hidden class="rounded-md bg-surface-container border border-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+              <div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">folder_off</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs max-w-md">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">No projects in this workspace</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Describe an app in plain English or start from a prebuilt business template.</p>
+              </div>
+              <a href="../ai-app-generator/AiAppGenerator.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-inverse-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-lg">Generate Your First App</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- Recent Activity (1 col) -->
+          <section class="flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Recent Activity</h2>
+            <div class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex items-start gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+                <span class="material-symbols-outlined text-success text-[18px] mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface">Signed APK <span class="font-mono text-mono-sm text-primary">v1.4.2</span> built for Veloce Inventory POS</p>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">12 minutes ago</span>
+                </div>
+              </div>
+              <div class="flex items-start gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+                <span class="material-symbols-outlined text-secondary text-[18px] mt-0.5 shrink-0" aria-hidden="true">auto_awesome</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface">AI Assistant refactored Prisma schema in LedgerFlow REST API</p>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">1 hour ago</span>
+                </div>
+              </div>
+              <div class="flex items-start gap-gutter-sm pb-gutter-sm border-b border-outline-variant">
+                <span class="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0" aria-hidden="true">sync</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface">Synced 14 commits to <span class="font-mono text-mono-sm text-on-surface">github.com/alexrivera/northstar-crm</span></p>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">2 hours ago</span>
+                </div>
+              </div>
+              <div class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-error text-[18px] mt-0.5 shrink-0" aria-hidden="true">error</span>
+                <div class="flex flex-col gap-gutter-xs">
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface">Missing <span class="font-mono text-mono-sm text-error">STRIPE_WEBHOOK_SECRET</span> in Lumina Storefront</p>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">Yesterday</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Quick-Start Templates -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Quick-Start Templates</h2>
+            <a href="../template-library/TemplateLibrary.html" class="font-label text-label-md text-primary hover:underline">Browse all templates</a>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <a href="../ai-app-generator/AiAppGenerator.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm hover:bg-surface-container-high hover:border-primary transition-colors duration-state-change">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">storefront</span>
+                <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Website</span>
+              </header>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">E-Commerce Store</h3>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Product catalog, cart drawer, and Stripe checkout.</p>
+            </a>
+
+            <a href="../ai-app-generator/AiAppGenerator.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm hover:bg-surface-container-high hover:border-primary transition-colors duration-state-change">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary text-[22px]" aria-hidden="true">groups</span>
+                <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Web App</span>
+              </header>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Sales CRM Pipeline</h3>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Kanban deal stages, contact notes, and revenue metrics.</p>
+            </a>
+
+            <a href="../ai-app-generator/AiAppGenerator.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm hover:bg-surface-container-high hover:border-primary transition-colors duration-state-change">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="material-symbols-outlined text-success text-[22px]" aria-hidden="true">point_of_sale</span>
+                <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant">Android App</span>
+              </header>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Retail POS Terminal</h3>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Touch checkout grid, barcode scan, and offline queue.</p>
+            </a>
+
+            <a href="../ai-app-generator/AiAppGenerator.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm hover:bg-surface-container-high hover:border-primary transition-colors duration-state-change">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">api</span>
+                <span data-design-text-token="label-md" class="text-label-md text-on-surface-variant">REST API</span>
+              </header>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">SaaS Backend API</h3>
+              <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Auth, rate-limited endpoints, and PostgreSQL migrations.</p>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create New Project Modal -->
+  <dialog id="new-project-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-new-title" class="rounded-md bg-surface-container border border-outline-variant text-on-surface p-0 w-full max-w-md backdrop:bg-scrim/70">
+    <header class="flex items-start justify-between gap-gutter-md p-gutter-lg border-b border-outline-variant">
+      <div>
+        <h2 id="modal-new-title" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Create New Project</h2>
+        <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant mt-gutter-xs">Start with a natural language prompt or clone a starter template.</p>
+      </div>
+      <button id="close-new-project-modal" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div class="p-gutter-lg flex flex-col gap-gutter-md">
+      <a href="../ai-app-generator/AiAppGenerator.html" class="flex items-center gap-gutter-md p-gutter-md rounded-md bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change">
+        <div class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Generate with AI Prompt</span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Describe your web app, REST API, or Android app in plain English.</span>
+        </div>
+      </a>
+      <a href="../template-library/TemplateLibrary.html" class="flex items-center gap-gutter-md p-gutter-md rounded-md bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change">
+        <div class="w-10 h-10 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Start from a Template</span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Pick from CRM, POS, Inventory, E-Commerce, and API starters.</span>
+        </div>
+      </a>
+    </div>
+  </dialog>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('sidebar-toggle');
+    const labels = document.querySelectorAll('.sidebar-label');
+    let collapsed = false;
+    toggleBtn.addEventListener('click', () => {
+      collapsed = !collapsed;
+      sidebar.classList.toggle('w-60', !collapsed);
+      sidebar.classList.toggle('w-20', collapsed);
+      labels.forEach(el => el.toggleAttribute('hidden', collapsed));
+    });
+
+    const modal = document.getElementById('new-project-modal');
+    document.getElementById('open-new-project-modal').addEventListener('click', () => modal.showModal());
+    document.getElementById('close-new-project-modal').addEventListener('click', () => modal.close());
+
+    const stateBtns = document.querySelectorAll('.state-filter-btn');
+    const views = {
+      populated: document.getElementById('projects-populated'),
+      loading: document.getElementById('projects-loading'),
+      empty: document.getElementById('projects-empty')
+    };
+    stateBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-state-btn');
+        stateBtns.forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? 'state-filter-btn px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md'
+            : 'state-filter-btn px-gutter-sm py-gutter-xs rounded bg-surface-container text-on-surface-variant border border-outline-variant font-label text-label-md hover:bg-surface-container-high';
+        });
+        Object.keys(views).forEach(k => views[k].toggleAttribute('hidden', k !== target));
+      });
+    });
+  </script>
+
+
+</body></html>

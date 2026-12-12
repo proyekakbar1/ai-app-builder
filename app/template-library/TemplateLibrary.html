@@ -1,0 +1,410 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Template Library — AI App Builder Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'secondary': '#D2BBFF',
+        'on-secondary': '#3F008E',
+        'secondary-container': '#6001D1',
+        'on-secondary-container': '#C9AEFF',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#BC4800',
+        'on-tertiary-container': '#FFEDE6',
+        'error': '#FFB3AD',
+        'on-error': '#68000A',
+        'error-container': '#930013',
+        'on-error-container': '#FFDAD7',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#0D1322',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#DDE2F8',
+        'surface-variant': '#434655',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#434655',
+        'inverse-surface': '#DDE2F8',
+        'inverse-on-surface': '#2A3040',
+        'inverse-primary': '#0053DB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#4EDEA3',
+        'on-success': '#003824',
+        'success-container': '#005236',
+        'on-success-container': '#6FFBBE',
+        'warning': '#FFB95F',
+        'on-warning': '#472A00',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Collapsible Left Sidebar -->
+    <aside id="sidebar" class="w-60 shrink-0 min-h-[1024px] bg-surface-container-low border-r border-outline-variant flex flex-col justify-between transition-colors duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs py-gutter-xs">
+          <a href="../main-dashboard/MainDashboard.html" class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">deployed_code</span>
+            </div>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface leading-tight">AI App Builder</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-primary leading-tight">Studio</span>
+            </div>
+          </a>
+          <button id="sidebar-toggle" type="button" aria-label="Collapse sidebar" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../main-dashboard/MainDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../ai-app-generator/AiAppGenerator.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">auto_awesome</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">AI Generator</span>
+          </a>
+          <a href="../project-workspace/ProjectWorkspace.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">code_blocks</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">Workspace</span>
+          </a>
+          <a href="TemplateLibrary.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">grid_view</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">Templates</span>
+          </a>
+          <a href="../build-and-deploy/BuildAndDeploy.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">rocket_launch</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">Build &amp; Deploy</span>
+          </a>
+        </nav>
+
+        <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-xs">
+          <a href="../mobile-dashboard/MobileDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">smartphone</span>
+            <span class="sidebar-label" data-design-text-token="label-md">Mobile View</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsNPpeFFzFhzY43vln36ynP1rCgIYZyaSpZRn3VseRwoqw6l5rFqKrKjdJzp1IF47b14GFptQ0sMlwX36HjMtquxzqYHAeRlE-GgXEyH3ZLMoLxMkd2-cayicI08PjYVW1S3T9WpRL-wLz2ElKqvVNCRFqseMuD1PQ5G3iN33-NjZcdHQlstXfSc9UoSdyBuuLj5OLjTzrMLrbhY29XOSuo5ymb44Q-0rwCWC04uYXqJ1uVB6Y" alt="Alex Rivera" class="w-9 h-9 rounded-full object-cover border border-outline-variant shrink-0">
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Alex Rivera</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Pro Workspace</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Template Library</h1>
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Clone production-ready business systems, storefronts, APIs, and Android apps.</p>
+        </div>
+        <a href="../ai-app-generator/AiAppGenerator.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-inverse-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg">Custom AI Prompt</span>
+        </a>
+      </header>
+
+      <main class="flex-1 p-gutter-lg max-w-7xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Search & Category Filters -->
+        <section class="flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-end">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="md:col-span-2 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Search templates</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-outline text-[18px] pointer-events-none">search</span>
+                <input id="template-search" type="search" placeholder="Search E-commerce, CRM, Inventory, POS, Admin, or API..." class="w-full rounded bg-surface-container-lowest border border-outline-variant pl-10 pr-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </div>
+            </label>
+            <div class="flex items-center justify-end">
+              <span id="template-count" data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant tabular-nums">Showing 6 templates</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Template categories">
+            <button type="button" data-cat="all" class="cat-btn px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md">All</button>
+            <button type="button" data-cat="ecommerce" class="cat-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:border-primary font-label text-label-md">E-commerce</button>
+            <button type="button" data-cat="crm" class="cat-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:border-primary font-label text-label-md">CRM</button>
+            <button type="button" data-cat="inventory" class="cat-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:border-primary font-label text-label-md">Inventory</button>
+            <button type="button" data-cat="pos" class="cat-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:border-primary font-label text-label-md">POS</button>
+            <button type="button" data-cat="landing" class="cat-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:border-primary font-label text-label-md">Landing Page</button>
+            <button type="button" data-cat="admin" class="cat-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:border-primary font-label text-label-md">Admin Dashboard</button>
+            <button type="button" data-cat="api" class="cat-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:border-primary font-label text-label-md">API</button>
+          </div>
+        </section>
+
+        <!-- Template Grid -->
+        <section id="template-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- 1. E-commerce -->
+          <article data-category="ecommerce landing" data-title="E-Commerce Storefront" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="tpl-card rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrANva6oyPmAvrIynsPLbqa0c4rQocE4SyPv283r9qlDZ4_pC6tcFe_u24fv3t8XV5J2tP1AsPppgpnuC--uRJ1n--cMX61zdqlWNvvCg3ScO-zpguEJ2C7qyc6EESBuu7q39uCWCfu_vDnvcIW7qQRvBLS1XgYZy8JpvtBjVzuV6Wl6NC06cLFG95WZ9jRGRhRxuHBZk7uSGopSnC7ps-VK3qV5JR9DyVnjq_v4A4RYCOA1HC48Slgh" alt="E-Commerce Storefront preview" class="w-full h-44 object-cover border-b border-outline-variant">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">E-Commerce Storefront</h2>
+                  <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-primary font-label text-label-md">Next.js 15</span>
+                </div>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Product catalog, variant filters, slide-over cart, and Stripe checkout.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">E-commerce · Landing Page</span>
+              <a href="../project-workspace/ProjectWorkspace.html" class="px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md hover:bg-inverse-primary">Use Template</a>
+            </footer>
+          </article>
+
+          <!-- 2. CRM -->
+          <article data-category="crm" data-title="B2B Sales CRM" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="tpl-card rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBQ2awAcQoQw9OMjZCVjpy2ETnwIWMFRwiF2k7Nx1VA_8iQYKS4--0OMYpJsoOSVxymihX4oTGzm84-t5T5Yqp0fAoZoZcQbdTnawMF1JdJLFAbt_dIY1AuoQzW5HRRsIZpfwofht6GkhoOusQHIDApunAChORzfcK827GYwae0PA8T8K7dU-nb_hGcSORwpEgOfNOBotBRHWw6FpNr2ba6VTKKTI1UUMGw67eDOcXAUQ" alt="B2B Sales CRM preview" class="w-full h-44 object-cover border-b border-outline-variant">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">B2B Sales CRM</h2>
+                  <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-secondary font-label text-label-md">React + Vite</span>
+                </div>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Kanban deal pipeline, contact timelines, and automated follow-up tasks.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">CRM · Web App</span>
+              <a href="../project-workspace/ProjectWorkspace.html" class="px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md hover:bg-inverse-primary">Use Template</a>
+            </footer>
+          </article>
+
+          <!-- 3. Inventory -->
+          <article data-category="inventory" data-title="Warehouse Inventory Tracker" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="tpl-card rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAjoggQn75r-pvRnvSyQ8CenRnIsz9oIQ217xPNHMbM2tRo41x2EN5C40hq3Kl3_tZz3eJy2vdnPj6VScBFRk_QkKdhTZ-ACJdsamJDvN24Dmc8SnKUttv1cSny8VFXbGo3avZlAPQHtU9m4AbeJ8lu8VgZkLaTVCzcziKBxOErwkh3R-xFJ3rqV1E9K0P1Fk15Q_w2HYUM8IaQ3ovaDbv8o5Kgv-2qKkNLZR5tcDvc7Rbe62GPXzxX" alt="Warehouse Inventory Tracker preview" class="w-full h-44 object-cover border-b border-outline-variant">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Warehouse Inventory</h2>
+                  <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-primary font-label text-label-md">Next.js + Prisma</span>
+                </div>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Multi-location SKU ledger, low-stock alerts, and supplier purchase orders.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Inventory · Business App</span>
+              <a href="../project-workspace/ProjectWorkspace.html" class="px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md hover:bg-inverse-primary">Use Template</a>
+            </footer>
+          </article>
+
+          <!-- 4. POS -->
+          <article data-category="pos" data-title="Retail POS Terminal" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="tpl-card rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsLNxxXBHeztMmixXVmDV8LI-kNgz1oQk-0v_QFLICEjKR4G6dIa_eMGsBtAsssvG5zxF9YKcpZ1eIDBewYrmUxpRU5plOf1Z3Tl8NaIMo0tq5ithtZczeNfwlNvwPIBirtoDmw51fkRBHO5rP8-L-ihbmOkzCzo9EiLzPnueTMBVZMtZSkSoOTYjY-yeJnHgKH8LwDGUHuru2eLE9JAuDBoYuslWZofNl1sUP-sbwuOU" alt="Retail POS Terminal preview" class="w-full h-44 object-cover border-b border-outline-variant">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Retail POS Terminal</h2>
+                  <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">Android APK</span>
+                </div>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Touch checkout grid, barcode scanner, tax rules, and offline receipt queue.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">POS · Kotlin Compose</span>
+              <a href="../project-workspace/ProjectWorkspace.html" class="px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md hover:bg-inverse-primary">Use Template</a>
+            </footer>
+          </article>
+
+          <!-- 5. Admin Dashboard -->
+          <article data-category="admin" data-title="SaaS Admin Dashboard" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="tpl-card rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCv5t1yzUXPNzy-mwAcZ4l_YlchtVa6StbTHHpaZ8eP5-gv24-no4f2EMEhnQjCdE-KOywg5UUtxlSGtUTwO1jPqDykOHTuno0w919WEu9-1KGUWQTYwwYVCBWhIH0gDwATMSClByOHerw67qITWfkHULFuxqj5s4MuvwUqlxOLvSTiZ3_jkneoIcqgXOhmv4LtHnVg_Y-ovAXfrsTKl0QKs3c1avUG1WERMC8xgaIjMUQK" alt="SaaS Admin Dashboard preview" class="w-full h-44 object-cover border-b border-outline-variant">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">SaaS Admin Dashboard</h2>
+                  <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-secondary font-label text-label-md">React + Tailwind</span>
+                </div>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Role-based access control, billing metrics, audit logs, and user management.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Admin Dashboard</span>
+              <a href="../project-workspace/ProjectWorkspace.html" class="px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md hover:bg-inverse-primary">Use Template</a>
+            </footer>
+          </article>
+
+          <!-- 6. REST API -->
+          <article data-category="api" data-title="REST API Starter" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="tpl-card rounded-md bg-surface-container border border-outline-variant overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcG2QWC4nGFAIf-Ejnm3okqZgs3sc2EkQ1vGAjACoz-1mkDKZXIWvaqEr-yRXl4Pk947vOS7cGViUKkKb6grlZ2Z-mgsT3bQa7MwIl6lD1rTJX66WOW1EwEFWJ2B1Wp5rte6Ja0fmSEko-RgrwUaj2cjDB2B0Seeik46KE290iSOnXhvlKGRQ4IToWOQQ-z7uxvzZWGmGO5dd7_t-qcdlsyOFFcYGapMHH-qZIbz6g48w" alt="REST API Starter preview" class="w-full h-44 object-cover border-b border-outline-variant">
+              <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">REST API Starter</h2>
+                  <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-primary font-label text-label-md">Node + Express</span>
+                </div>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">JWT auth, rate limiting, Zod validation, and auto-generated OpenAPI docs.</p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">API · PostgreSQL</span>
+              <a href="../project-workspace/ProjectWorkspace.html" class="px-gutter-md py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md hover:bg-inverse-primary">Use Template</a>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Empty Search State -->
+        <div id="template-empty" hidden class="rounded-md bg-surface-container border border-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+          <span class="material-symbols-outlined text-outline text-[32px]" aria-hidden="true">search_off</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">No templates match your search</h3>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Try clearing your filter or describe a custom app in AI App Generator.</p>
+          </div>
+          <button id="reset-filters-btn" type="button" class="px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-md">Reset Filters</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('sidebar-toggle');
+    const labels = document.querySelectorAll('.sidebar-label');
+    let collapsed = false;
+    toggleBtn.addEventListener('click', () => {
+      collapsed = !collapsed;
+      sidebar.classList.toggle('w-60', !collapsed);
+      sidebar.classList.toggle('w-20', collapsed);
+      labels.forEach(el => el.toggleAttribute('hidden', collapsed));
+    });
+
+    const searchInput = document.getElementById('template-search');
+    const cards = document.querySelectorAll('.tpl-card');
+    const emptyState = document.getElementById('template-empty');
+    const countLabel = document.getElementById('template-count');
+    let activeCat = 'all';
+
+    function filterTemplates() {
+      const q = searchInput.value.trim().toLowerCase();
+      let visible = 0;
+      cards.forEach(card => {
+        const cats = card.getAttribute('data-category');
+        const title = card.getAttribute('data-title').toLowerCase();
+        const text = card.textContent.toLowerCase();
+        const matchCat = activeCat === 'all' || cats.includes(activeCat);
+        const matchQuery = !q || title.includes(q) || text.includes(q);
+        const show = matchCat && matchQuery;
+        card.toggleAttribute('hidden', !show);
+        if (show) visible++;
+      });
+      countLabel.textContent = `Showing ${visible} template${visible === 1 ? '' : 's'}`;
+      emptyState.toggleAttribute('hidden', visible > 0);
+    }
+
+    searchInput.addEventListener('input', filterTemplates);
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-cat');
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? 'cat-btn px-gutter-md py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md'
+            : 'cat-btn px-gutter-md py-gutter-xs rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:border-primary font-label text-label-md';
+        });
+        filterTemplates();
+      });
+    });
+
+    document.getElementById('reset-filters-btn').addEventListener('click', () => {
+      searchInput.value = '';
+      activeCat = 'all';
+      document.querySelector('.cat-btn[data-cat="all"]').click();
+    });
+  </script>
+
+
+</body></html>

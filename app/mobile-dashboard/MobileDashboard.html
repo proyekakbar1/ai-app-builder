@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Dashboard — AI App Builder Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'secondary': '#D2BBFF',
+        'on-secondary': '#3F008E',
+        'secondary-container': '#6001D1',
+        'on-secondary-container': '#C9AEFF',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#BC4800',
+        'on-tertiary-container': '#FFEDE6',
+        'error': '#FFB3AD',
+        'on-error': '#68000A',
+        'error-container': '#930013',
+        'on-error-container': '#FFDAD7',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#0D1322',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#DDE2F8',
+        'surface-variant': '#434655',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#434655',
+        'inverse-surface': '#DDE2F8',
+        'inverse-on-surface': '#2A3040',
+        'inverse-primary': '#0053DB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#4EDEA3',
+        'on-success': '#003824',
+        'success-container': '#005236',
+        'on-success-container': '#6FFBBE',
+        'warning': '#FFB95F',
+        'on-warning': '#472A00',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-surface pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Top Navigation -->
+    <header class="px-gutter-md py-gutter-sm border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-gutter-sm sticky top-0 z-20">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">deployed_code</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-tight">AI App Builder</span>
+          <span data-design-text-token="body-sm" class="text-body-sm text-primary leading-tight">Studio Mobile</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../main-dashboard/MainDashboard.html" aria-label="Switch to Desktop Dashboard" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-container border border-outline-variant text-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">desktop_windows</span>
+        </a>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsNPpeFFzFhzY43vln36ynP1rCgIYZyaSpZRn3VseRwoqw6l5rFqKrKjdJzp1IF47b14GFptQ0sMlwX36HjMtquxzqYHAeRlE-GgXEyH3ZLMoLxMkd2-cayicI08PjYVW1S3T9WpRL-wLz2ElKqvVNCRFqseMuD1PQ5G3iN33-NjZcdHQlstXfSc9UoSdyBuuLj5OLjTzrMLrbhY29XOSuo5ymb44Q-0rwCWC04uYXqJ1uVB6Y" alt="Alex Rivera" class="w-9 h-9 rounded-full object-cover border border-outline-variant">
+      </div>
+    </header>
+
+    <!-- Main Mobile Content -->
+    <main class="flex-1 p-gutter-md flex flex-col gap-gutter-lg">
+      <!-- Greeting & Quick Stats -->
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface">Build an app</h1>
+        <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">14 projects · 3 Android APKs ready</p>
+      </section>
+
+      <!-- Easy-to-Use Mobile Prompt Input -->
+      <section class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-xs">
+          <span class="material-symbols-outlined text-secondary text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Quick AI Prompt</span>
+        </div>
+        <textarea rows="3" aria-label="Describe the app you want to build" placeholder="e.g. Build an Android inventory tracker with barcode scan..." class="w-full rounded bg-surface-container-lowest border border-outline-variant p-gutter-sm text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+        <div class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs">
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-md shrink-0">Android App</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md shrink-0">Web App</span>
+          <span class="px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md shrink-0">REST API</span>
+        </div>
+        <a href="../ai-app-generator/AiAppGenerator.html" class="w-full min-h-[48px] inline-flex items-center justify-center gap-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg">Generate Application</span>
+        </a>
+      </section>
+
+      <!-- Compact Project Cards -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Recent Projects</h2>
+          <a href="../main-dashboard/MainDashboard.html" class="font-label text-label-md text-primary">View all</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <!-- Compact Card 1 -->
+          <a href="../build-and-deploy/BuildAndDeploy.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm min-h-[72px]">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-10 h-10 rounded bg-surface-container-high text-secondary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">android</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Veloce Inventory POS</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Kotlin · v1.4.2 APK ready</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0">Ready</span>
+          </a>
+
+          <!-- Compact Card 2 -->
+          <a href="../project-workspace/ProjectWorkspace.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm min-h-[72px]">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-10 h-10 rounded bg-surface-container-high text-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">web</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Northstar CRM</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Next.js 15 · Synced 2h ago</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md shrink-0">Live</span>
+          </a>
+
+          <!-- Compact Card 3 -->
+          <a href="../build-and-deploy/BuildAndDeploy.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm min-h-[72px]">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-10 h-10 rounded bg-surface-container-high text-warning flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">api</span>
+              </div>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">LedgerFlow REST API</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Node + Express · Build #143</span>
+              </div>
+            </div>
+            <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md shrink-0">Building</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Touch-Friendly Bottom Navigation -->
+    <nav aria-label="Mobile bottom navigation" class="fixed bottom-0 inset-x-0 bg-surface-container-low border-t border-outline-variant px-gutter-sm py-gutter-xs grid grid-cols-4 gap-gutter-xs z-20">
+      <a href="MobileDashboard.html" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs rounded text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Home</span>
+      </a>
+      <a href="../ai-app-generator/AiAppGenerator.html" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs rounded text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">auto_awesome</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Generate</span>
+      </a>
+      <a href="../template-library/TemplateLibrary.html" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs rounded text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">grid_view</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Templates</span>
+      </a>
+      <a href="../build-and-deploy/BuildAndDeploy.html" class="min-h-[48px] flex flex-col items-center justify-center gap-gutter-xs rounded text-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">rocket_launch</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">Builds</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

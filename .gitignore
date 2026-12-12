@@ -1,0 +1,27 @@
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+
+# Node dependencies
+node_modules/
+
+# Generated projects
+output/*
+!output/.gitkeep
+
+# Local backups
+backups/
+
+# Logs and temporary files
+*.log
+*.tmp
+.DS_Store

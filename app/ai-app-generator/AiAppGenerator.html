@@ -1,0 +1,499 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI App Generator — AI App Builder Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#B4C5FF',
+        'on-primary': '#002A78',
+        'primary-container': '#2563EB',
+        'on-primary-container': '#EEEFFF',
+        'secondary': '#D2BBFF',
+        'on-secondary': '#3F008E',
+        'secondary-container': '#6001D1',
+        'on-secondary-container': '#C9AEFF',
+        'tertiary': '#FFB596',
+        'on-tertiary': '#581E00',
+        'tertiary-container': '#BC4800',
+        'on-tertiary-container': '#FFEDE6',
+        'error': '#FFB3AD',
+        'on-error': '#68000A',
+        'error-container': '#930013',
+        'on-error-container': '#FFDAD7',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#0D1322',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#DDE2F8',
+        'surface-variant': '#434655',
+        'on-surface-variant': '#C3C6D7',
+        'outline': '#8D90A0',
+        'outline-variant': '#434655',
+        'inverse-surface': '#DDE2F8',
+        'inverse-on-surface': '#2A3040',
+        'inverse-primary': '#0053DB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+        'success': '#4EDEA3',
+        'on-success': '#003824',
+        'success-container': '#005236',
+        'on-success-container': '#6FFBBE',
+        'warning': '#FFB95F',
+        'on-warning': '#472A00',
+        'warning-container': '#653E00',
+        'on-warning-container': '#FFDDB8',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Collapsible Left Sidebar -->
+    <aside id="sidebar" class="w-60 shrink-0 min-h-[1024px] bg-surface-container-low border-r border-outline-variant flex flex-col justify-between transition-colors duration-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm px-gutter-xs py-gutter-xs">
+          <a href="../main-dashboard/MainDashboard.html" class="flex items-center gap-gutter-sm min-w-0">
+            <div class="w-9 h-9 rounded bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">deployed_code</span>
+            </div>
+            <div class="sidebar-label flex flex-col min-w-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface leading-tight">AI App Builder</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-primary leading-tight">Studio</span>
+            </div>
+          </a>
+          <button id="sidebar-toggle" type="button" aria-label="Collapse sidebar" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="inline-flex items-center justify-center w-8 h-8 rounded bg-surface-container text-on-surface-variant border border-outline-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_left</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../main-dashboard/MainDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="AiAppGenerator.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">auto_awesome</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">AI Generator</span>
+          </a>
+          <a href="../project-workspace/ProjectWorkspace.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">code_blocks</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">Workspace</span>
+          </a>
+          <a href="../template-library/TemplateLibrary.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">grid_view</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">Templates</span>
+          </a>
+          <a href="../build-and-deploy/BuildAndDeploy.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">rocket_launch</span>
+            <span class="sidebar-label" data-design-text-token="label-lg">Build &amp; Deploy</span>
+          </a>
+        </nav>
+
+        <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-xs">
+          <a href="../mobile-dashboard/MobileDashboard.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">smartphone</span>
+            <span class="sidebar-label" data-design-text-token="label-md">Mobile View</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsNPpeFFzFhzY43vln36ynP1rCgIYZyaSpZRn3VseRwoqw6l5rFqKrKjdJzp1IF47b14GFptQ0sMlwX36HjMtquxzqYHAeRlE-GgXEyH3ZLMoLxMkd2-cayicI08PjYVW1S3T9WpRL-wLz2ElKqvVNCRFqseMuD1PQ5G3iN33-NjZcdHQlstXfSc9UoSdyBuuLj5OLjTzrMLrbhY29XOSuo5ymb44Q-0rwCWC04uYXqJ1uVB6Y" alt="Alex Rivera" class="w-9 h-9 rounded-full object-cover border border-outline-variant shrink-0">
+          <div class="sidebar-label flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Alex Rivera</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Pro Workspace</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="px-gutter-lg py-gutter-md border-b border-outline-variant bg-surface-container-low flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">AI App Generator</h1>
+          <p data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Describe your application in natural language to scaffold UI, backend routes, and build configs.</p>
+        </div>
+        <a href="../template-library/TemplateLibrary.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-md hover:bg-surface-bright">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
+          <span data-design-text-token="label-md">Use Template Instead</span>
+        </a>
+      </header>
+
+      <main class="flex-1 p-gutter-lg max-w-6xl w-full mx-auto flex flex-col gap-gutter-lg">
+        <!-- Main Focus: Natural Language Prompt Editor -->
+        <section class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-secondary text-[22px]" aria-hidden="true">auto_awesome</span>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Application Prompt</h2>
+            </div>
+            <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Be specific about screens, data models, and target platform.</span>
+          </div>
+
+          <textarea id="prompt-editor" rows="6" aria-label="Natural language application prompt" class="w-full rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md text-body-lg text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary focus:outline-none resize-y" placeholder="Describe the application you want to build...">Build an offline-first retail Inventory &amp; POS Android application for a multi-store electronics shop. Include barcode scanning, real-time stock alerts, a fast checkout cart with tax calculation, daily sales summary cards, and REST API sync with PostgreSQL.</textarea>
+
+          <!-- Example Prompt Suggestions -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Example prompt suggestions</span>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" class="prompt-suggestion px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-body-sm text-on-surface hover:border-primary transition-colors duration-state-change" data-prompt="Build a B2B SaaS CRM web application with a Kanban deal pipeline, contact timeline, automated follow-up reminders, and role-based team permissions.">
+                B2B CRM Pipeline
+              </button>
+              <button type="button" class="prompt-suggestion px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-body-sm text-on-surface hover:border-primary transition-colors duration-state-change" data-prompt="Create a REST API service for invoice management with JWT authentication, Stripe webhook handlers, PDF receipt generation, and OpenAPI documentation.">
+                Invoice &amp; Webhook REST API
+              </button>
+              <button type="button" class="prompt-suggestion px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-body-sm text-on-surface hover:border-primary transition-colors duration-state-change" data-prompt="Build an Android field-service inspection app with offline photo capture, checklist forms, digital customer signatures, and background sync.">
+                Android Field Inspection App
+              </button>
+              <button type="button" class="prompt-suggestion px-gutter-md py-gutter-xs rounded-full bg-surface-container-high border border-outline-variant text-body-sm text-on-surface hover:border-primary transition-colors duration-state-change" data-prompt="Create a modern dark-mode storefront website for specialty coffee subscriptions with roast selector, cart drawer, and recurring order portal.">
+                Coffee Subscription Storefront
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Configuration Grid: Application Type, Framework, Project Name -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+          <!-- Application Type Selection -->
+          <section class="lg:col-span-2 rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Application Type</h2>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-gutter-sm" role="radiogroup" aria-label="Application type">
+              <button type="button" data-app-type="Website" class="app-type-btn flex flex-col items-center justify-center gap-gutter-xs p-gutter-md rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">language</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Website</span>
+              </button>
+              <button type="button" data-app-type="Web App" class="app-type-btn flex flex-col items-center justify-center gap-gutter-xs p-gutter-md rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">web</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Web App</span>
+              </button>
+              <button type="button" data-app-type="Business App" class="app-type-btn flex flex-col items-center justify-center gap-gutter-xs p-gutter-md rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">business_center</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Business App</span>
+              </button>
+              <button type="button" data-app-type="REST API" class="app-type-btn flex flex-col items-center justify-center gap-gutter-xs p-gutter-md rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">api</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">REST API</span>
+              </button>
+              <button type="button" data-app-type="Android App" aria-checked="true" class="app-type-btn flex flex-col items-center justify-center gap-gutter-xs p-gutter-md rounded bg-primary-container border border-primary text-on-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">android</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Android App</span>
+              </button>
+            </div>
+
+            <!-- Framework Selection -->
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Target Framework</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                <button type="button" class="fw-btn flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-md">
+                  <span>Kotlin + Compose</span>
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                </button>
+                <button type="button" class="fw-btn flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary font-label text-label-md">
+                  <span>Next.js 15 + Tailwind</span>
+                </button>
+                <button type="button" class="fw-btn flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary font-label text-label-md">
+                  <span>Node + Express + Prisma</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Project Name & Generate Action -->
+          <section class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Project Details</h2>
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Project name</span>
+              <input id="project-name-input" type="text" value="veloce-pos-android" placeholder="e.g. northstar-crm" class="w-full rounded bg-surface-container-lowest border border-outline-variant px-gutter-md py-gutter-sm text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Used for repository slug and package ID.</span>
+            </label>
+
+            <button id="generate-app-btn" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-md rounded bg-primary-container text-on-primary-container font-label text-label-lg hover:bg-inverse-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg">Generate Application</span>
+            </button>
+          </section>
+        </div>
+
+        <!-- Generation Progress State -->
+        <section class="rounded-md bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">manufacturing</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Generation Progress</h2>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-gen-state="running" class="gen-state-btn px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md">In Progress</button>
+              <button type="button" data-gen-state="success" class="gen-state-btn px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md">Ready</button>
+              <button type="button" data-gen-state="error" class="gen-state-btn px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md">Error</button>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div id="gen-running" class="flex flex-col gap-gutter-md">
+            <div class="w-full h-2 rounded-full bg-surface-container-lowest overflow-hidden">
+              <div class="h-full w-3/4 rounded-full bg-primary-container"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm p-gutter-sm rounded bg-surface-container-low border border-outline-variant">
+                <span class="material-symbols-outlined text-success text-[18px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface">1. Schema parsed</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm p-gutter-sm rounded bg-surface-container-low border border-outline-variant">
+                <span class="material-symbols-outlined text-success text-[18px]" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface">2. UI screens generated</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm p-gutter-sm rounded bg-surface-container-low border border-primary">
+                <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">sync</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-primary">3. Wiring Room DB &amp; API</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm p-gutter-sm rounded bg-surface-container-low border border-outline-variant">
+                <span class="material-symbols-outlined text-outline text-[18px]" aria-hidden="true">schedule</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">4. Gradle check</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Success State -->
+          <div id="gen-success" hidden class="flex flex-wrap items-center justify-between gap-gutter-md p-gutter-md rounded bg-success-container/30 border border-success">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-success text-[22px]" aria-hidden="true">task_alt</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">veloce-pos-android generated (28 files)</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">All Kotlin Compose screens, Room entities, and Gradle configs passed lint.</span>
+              </div>
+            </div>
+            <a href="../project-workspace/ProjectWorkspace.html" class="px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container font-label text-label-md hover:bg-inverse-primary">Open in Workspace</a>
+          </div>
+
+          <!-- Error State -->
+          <div id="gen-error" hidden class="flex flex-wrap items-center justify-between gap-gutter-md p-gutter-md rounded bg-error-container/30 border border-error">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-error text-[22px]" aria-hidden="true">error</span>
+              <div class="flex flex-col">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Generation interrupted at step 3</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-on-surface-variant">Model timeout while generating PostgreSQL sync adapter. Retry from checkpoint.</span>
+              </div>
+            </div>
+            <button type="button" class="px-gutter-md py-gutter-sm rounded bg-error-container text-on-error-container font-label text-label-md">Retry Step 3</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const sidebar = document.getElementById('sidebar');
+    const toggleBtn = document.getElementById('sidebar-toggle');
+    const labels = document.querySelectorAll('.sidebar-label');
+    let collapsed = false;
+
+    toggleBtn.addEventListener('click', () => {
+      collapsed = !collapsed;
+      sidebar.classList.toggle('w-60', !collapsed);
+      sidebar.classList.toggle('w-20', collapsed);
+      labels.forEach(el => el.toggleAttribute('hidden', collapsed));
+    });
+
+    const promptEditor = document.getElementById('prompt-editor');
+    const nameInput = document.getElementById('project-name-input');
+    const generateBtn = document.getElementById('generate-app-btn');
+
+    document.querySelectorAll('.prompt-suggestion').forEach(btn => {
+      btn.addEventListener('click', () => {
+        promptEditor.value = btn.getAttribute('data-prompt');
+        promptEditor.focus();
+      });
+    });
+
+    document.querySelectorAll('.app-type-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.app-type-btn').forEach(b => {
+          const active = b === btn;
+          b.setAttribute('aria-checked', active ? 'true' : 'false');
+          b.className = active
+            ? 'app-type-btn flex flex-col items-center justify-center gap-gutter-xs p-gutter-md rounded bg-primary-container border border-primary text-on-primary-container transition-colors duration-state-change'
+            : 'app-type-btn flex flex-col items-center justify-center gap-gutter-xs p-gutter-md rounded bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary transition-colors duration-state-change';
+        });
+      });
+    });
+
+    const genViews = {
+      running: document.getElementById('gen-running'),
+      success: document.getElementById('gen-success'),
+      error: document.getElementById('gen-error')
+    };
+
+    const genBtns = document.querySelectorAll('.gen-state-btn');
+
+    function setGenState(target) {
+      genBtns.forEach(b => {
+        const active = b.getAttribute('data-gen-state') === target;
+        b.className = active
+          ? 'gen-state-btn px-gutter-sm py-gutter-xs rounded bg-primary-container text-on-primary-container font-label text-label-md'
+          : 'gen-state-btn px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-md';
+      });
+
+      Object.keys(genViews).forEach(k => {
+        genViews[k].toggleAttribute('hidden', k !== target);
+      });
+    }
+
+    genBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        setGenState(btn.getAttribute('data-gen-state'));
+      });
+    });
+
+    function showResult(message, files = []) {
+      const panel = genViews.success;
+      const title = panel.querySelector('.font-title');
+      const description = panel.querySelector('.text-body-sm');
+
+      title.textContent = message;
+      description.textContent = files.length
+        ? 'File proyek: ' + files.join(', ')
+        : 'Proyek berhasil dibuat.';
+
+      setGenState('success');
+    }
+
+    function showError(message) {
+      const panel = genViews.error;
+      panel.querySelector('.font-title').textContent = 'Generation failed';
+      panel.querySelector('.text-body-sm').textContent = message;
+      setGenState('error');
+    }
+
+    generateBtn.addEventListener('click', async () => {
+      const name = nameInput.value.trim();
+      const prompt = promptEditor.value.trim();
+      const selected = document.querySelector('.app-type-btn[aria-checked="true"]');
+      const type = selected ? selected.getAttribute('data-app-type') : '';
+
+      if (!name) {
+        showError('Nama proyek wajib diisi.');
+        return;
+      }
+
+      if (!prompt) {
+        showError('Prompt aplikasi wajib diisi.');
+        return;
+      }
+
+      if (!type || type === 'Android App') {
+        showError('Android App belum didukung oleh generator tahap ini. Silakan pilih Website, Web App, Business App, atau REST API.');
+        return;
+      }
+
+      generateBtn.disabled = true;
+      generateBtn.textContent = 'Generating...';
+      setGenState('running');
+
+      try {
+        const response = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, type, prompt })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || 'Proyek gagal dibuat.');
+        }
+
+        showResult(
+          result.name + ' berhasil dibuat',
+          result.files || []
+        );
+      } catch (error) {
+        showError(error.message || 'Tidak dapat terhubung ke server.');
+      } finally {
+        generateBtn.disabled = false;
+        generateBtn.innerHTML =
+          '<span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span><span data-design-text-token="label-lg">Generate Application</span>';
+      }
+    });
+  </script>
+
+
+</body></html>
