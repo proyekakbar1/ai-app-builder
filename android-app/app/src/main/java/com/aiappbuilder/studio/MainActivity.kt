@@ -8,6 +8,13 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import java.io.IOException
+import java.net.URL
+import java.net.HttpURLConnection
+import org.json.JSONObject
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
@@ -158,26 +165,120 @@ fun FeatureCard(
     }
 }
 
+
+data class ProjectItem(
+    val name: String,
+    val type: String,
+    val files: List<String>
+)
+
+suspend fun fetchProjects(): List<ProjectItem> = withContext(Dispatchers.IO) {
+    val connection = (URL("http://127.0.0.1:8080/api/projects")
+        .openConnection() as HttpURLConnection)
+
+    try {
+        connection.requestMethod = "GET"
+        connection.connectTimeout = 10000
+        connection.readTimeout = 15000
+
+        val code = connection.responseCode
+        if (code !in 200..299) {
+            throw IOException("Server merespons HTTP $code")
+        }
+
+        val body = connection.inputStream.bufferedReader().use { it.readText() }
+        val array = JSONObject(body).optJSONArray("projects")
+            ?: return@withContext emptyList()
+
+        (0 until array.length()).mapNotNull { index ->
+            val item = array.optJSONObject(index) ?: return@mapNotNull null
+            val filesArray = item.optJSONArray("files")
+            val files = if (filesArray == null) emptyList()
+                else (0 until filesArray.length()).map { filesArray.optString(it) }
+
+            ProjectItem(
+                name = item.optString("name", "Untitled"),
+                type = item.optString("type", "Project"),
+                files = files
+            )
+        }
+    } finally {
+        connection.disconnect()
+    }
+}
+
 @Composable
 fun ProjectsPage() {
+    var projects by remember { mutableStateOf<List<ProjectItem>>(emptyList()) }
+    var loading by remember { mutableStateOf(true) }
+    var error by remember { mutableStateOf<String?>(null) }
+    var refreshKey by remember { mutableStateOf(0) }
+
+    LaunchedEffect(refreshKey) {
+        loading = true
+        error = null
+
+        try {
+            projects = fetchProjects()
+        } catch (e: Exception) {
+            error = e.message ?: "Tidak dapat menghubungi backend."
+        } finally {
+            loading = false
+        }
+    }
+
     Text(
         "My Projects",
         style = MaterialTheme.typography.headlineMedium
     )
-    Text("Halaman workspace proyek Android.")
 
-    Card(modifier = Modifier.fillMaxWidth()) {
-        Column(
-            modifier = Modifier.padding(18.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Text("Belum ada proyek yang dimuat.")
-            Text(
-                "Daftar proyek akan dihubungkan ke backend AI App Builder Studio pada tahap integrasi berikutnya."
-            )
+    Text("Daftar proyek dari backend AI App Builder Studio.")
+
+    OutlinedButton(
+        onClick = { refreshKey++ },
+        enabled = !loading
+    ) {
+        Text("Refresh Projects")
+    }
+
+    if (loading) {
+        CircularProgressIndicator()
+        Text("Memuat proyek...")
+    } else if (error != null) {
+        Text(
+            "Koneksi gagal: $error",
+            color = MaterialTheme.colorScheme.error
+        )
+        Text("Pastikan backend Termux berjalan pada port 8080.")
+    } else if (projects.isEmpty()) {
+        Text("Belum ada proyek di backend.")
+    } else {
+        Text(
+            "${projects.size} proyek ditemukan",
+            style = MaterialTheme.typography.titleMedium
+        )
+
+        projects.forEach { project ->
+            Card(modifier = Modifier.fillMaxWidth()) {
+                Column(
+                    modifier = Modifier.padding(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        project.name,
+                        style = MaterialTheme.typography.titleLarge
+                    )
+                    Text(project.type)
+                    Text("File (${project.files.size}):")
+                    project.files.forEach { file ->
+                        Text("• $file")
+                    }
+                }
+            }
         }
     }
 }
+
 
 @Composable
 fun AssistantPage() {
